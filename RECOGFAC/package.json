@@ -1,0 +1,42 @@
+{
+  "name": "sistema-biometria-facial",
+  "version": "1.0.0",
+  "description": "Sistema web completo para controle de acesso por reconhecimento facial usando MediaPipe e JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "biometria",
+    "reconhecimento-facial",
+    "mediapipe",
+    "javascript",
+    "controle-acesso",
+    "face-detection",
+    "web-app",
+    "indexeddb"
+  ],
+  "author": "Sistema de Biometria Facial",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/sistema-biometria-facial.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seu-usuario/sistema-biometria-facial/issues"
+  },
+  "homepage": "https://github.com/seu-usuario/sistema-biometria-facial#readme",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "browserslist": [
+    "Chrome >= 80",
+    "Firefox >= 75",
+    "Safari >= 13",
+    "Edge >= 80"
+  ]
+}

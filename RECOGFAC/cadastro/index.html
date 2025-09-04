@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Aluno - Sistema de Biometria</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-back">
+            <a href="../index.html">← Voltar ao Menu Principal</a>
+        </div>
+        
+        <header>
+            <h1>Cadastro de Aluno</h1>
+            <p>Registre um novo aluno no sistema</p>
+        </header>
+
+        <div class="form-container">
+            <form id="cadastroForm">
+                <div class="form-group">
+                    <label for="nomeAluno">Nome do Aluno:</label>
+                    <input type="text" id="nomeAluno" name="nomeAluno" required placeholder="Digite o nome completo do aluno">
+                </div>
+                
+                <div class="form-group">
+                    <label>Matrícula:</label>
+                    <input type="text" id="matricula" readonly placeholder="Será gerada automaticamente">
+                </div>
+                
+                <button type="button" id="iniciarCamera" class="btn btn-primary">Iniciar Câmera</button>
+            </form>
+        </div>
+
+        <div class="camera-container" id="cameraContainer" style="display: none;">
+            <h3>Posicione seu rosto na câmera</h3>
+            <p>Mantenha o rosto centralizado e aguarde a captura automática</p>
+            
+            <div class="video-container">
+                <video id="videoElement" autoplay muted playsinline></video>
+                <canvas id="canvasElement" class="canvas-overlay"></canvas>
+            </div>
+            
+            <div class="status-container">
+                <div id="statusMessage" class="status-message status-info">
+                    Aguardando detecção facial...
+                </div>
+                <div id="faceQuality">
+                    <p><strong>Qualidade da Face:</strong> <span id="qualityScore">0%</span></p>
+                    <p><strong>Faces Detectadas:</strong> <span id="faceCount">0</span></p>
+                </div>
+            </div>
+            
+            <button type="button" id="capturarFace" class="btn btn-secondary" disabled>Capturar Face</button>
+            <button type="button" id="pararCamera" class="btn btn-info">Parar Câmera</button>
+        </div>
+
+        <div class="form-container" id="resultadoContainer" style="display: none;">
+            <h3>Cadastro Realizado com Sucesso!</h3>
+            <div id="dadosAluno"></div>
+            <button type="button" id="novoCadastro" class="btn btn-primary">Novo Cadastro</button>
+        </div>
+    </div>
+
+    <script src="js/cadastro.js"></script>
+</body>
+</html>

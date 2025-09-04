@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Entrada/Saída - Sistema de Biometria</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-back">
+            <a href="../index.html">← Voltar ao Menu Principal</a>
+        </div>
+        
+        <header>
+            <h1>Controle de Entrada/Saída</h1>
+            <p>Reconhecimento facial automático</p>
+        </header>
+
+        <div class="status-container">
+            <div id="statusMessage" class="status-message status-info">
+                Clique em "Iniciar Monitoramento" para começar
+            </div>
+            <div class="form-group">
+                <button type="button" id="iniciarMonitoramento" class="btn btn-primary">Iniciar Monitoramento</button>
+                <button type="button" id="pararMonitoramento" class="btn btn-secondary" disabled>Parar Monitoramento</button>
+            </div>
+        </div>
+
+        <div class="camera-container" id="cameraContainer" style="display: none;">
+            <h3>Monitoramento Ativo</h3>
+            <p>Posicione o rosto na câmera para reconhecimento automático</p>
+            
+            <div class="video-container">
+                <video id="videoElement" autoplay muted playsinline></video>
+                <canvas id="canvasElement" class="canvas-overlay"></canvas>
+            </div>
+            
+            <div class="status-container">
+                <div id="reconhecimentoStatus">
+                    <p><strong>Status:</strong> <span id="statusReconhecimento">Aguardando...</span></p>
+                    <p><strong>Confiança:</strong> <span id="confiancaScore">0%</span></p>
+                    <p><strong>Alunos Cadastrados:</strong> <span id="totalAlunos">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container" id="resultadoReconhecimento" style="display: none;">
+            <h3 id="tituloResultado">Aluno Reconhecido!</h3>
+            <div id="dadosAlunoReconhecido"></div>
+            <div id="statusAcesso"></div>
+            <button type="button" id="continuarMonitoramento" class="btn btn-primary">Continuar Monitoramento</button>
+        </div>
+
+        <div class="table-container">
+            <h3>Últimos Acessos</h3>
+            <div id="ultimosAcessos">
+                <p>Nenhum acesso registrado ainda.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/controle.js"></script>
+</body>
+</html>
